@@ -78,11 +78,13 @@ namespace GKBoneSteed
             Zone = player.GetMyWorldZoneId() ?? "";
             if (Zone != _lastZone) { _lastZone = Zone; Plugin.Log.LogInfo("Zone: '" + Zone + "'"); }
             Indoors = Plugin.IsIndoorZone(Zone);
-            if (Indoors && Plugin.Gear != 0) { Plugin.Gear = 0; Plugin.Toast("You get off the steed. No riding indoors."); }
+            if (Indoors && Plugin.Gear != 0) Plugin.Dismount();
 
             var ch = MainGame.me.player_char;
             bool busy = ch != null && ch.anim_state != CharAnimState.Idle && ch.anim_state != CharAnimState.Walking;
-            bool show = Plugin.Gear != 0 && !busy;
+            // using a tool, fishing, fighting...: off the steed, and it stays off until the mount key is pressed again
+            if (busy && Plugin.Gear != 0) Plugin.Dismount();
+            bool show = Plugin.Gear != 0;
             if (!show) { _riding = false; Lower(); return; }
 
             // direction -> view
@@ -96,7 +98,7 @@ namespace GKBoneSteed
 
             // animate while moving
             bool moving = ch.anim_state == CharAnimState.Walking;
-            float fps = Plugin.Gear == 3 ? 13f : 8f;
+            float fps = 6f + 3.5f * Plugin.CfgSpeed.Value; // gallop pace follows the speed
             if (moving != _wasMoving) { _anim = 0f; _wasMoving = moving; }
             _anim += Time.deltaTime * (moving ? fps : 2.2f); // idle: slow breathing loop
             _frame = (int)_anim % SteedArt.Frames;

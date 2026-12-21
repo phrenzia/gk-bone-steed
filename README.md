@@ -6,16 +6,12 @@ A BepInEx 5 plugin that gives the Keeper a mount: a horse skeleton raised in the
 
 | Key / action | What it does |
 |---|---|
-| **H**, or click the steed slot left of the hotbar | Opens / closes the mount bank |
-| **1** in the bank, or **Trot** | Rides at normal walking speed |
-| **2** in the bank, or **Gallop** | Rides at 3x speed, wreathed in blue soul-fire |
-| **Dismount** in the bank, or **Shift+H** | Gets off |
-| Esc | Closes the bank |
+| **H**, or click the steed slot left of the hotbar | Gets on or off the bone steed |
 
-* **Mount bank**: a small parchment panel above the slot showing each mount with an animated preview. The bone steed is the only mount for now; there's room for more.
-* **Indoors**: you can't ride inside buildings, the cellar, the morgue, the church or the dungeon. Walking indoors gets you off automatically, and the slot is greyed out until you step outside.
-* **Looks**: the steed is pixel art drawn in code, so there are no image files to ship. It has trot, gallop and idle animations, with side, front and back views. While riding, the Keeper sits astride with his boots in the stirrups and his hands on the reins.
-* Using a tool, fighting and other actions hide the steed for a moment, then you're back in the saddle.
+* **Speed**: riding is 2x walking speed, at a gallop wreathed in blue soul-fire.
+* **Interacting gets you off**: talking, gathering, using a tool or workbench, fishing or fighting all put you back on foot. You stay on foot until you press **H** again.
+* **Indoors**: you can't ride inside buildings, the cellar, the morgue, the church or the dungeon. Walking indoors gets you off, and the slot is greyed out until you step outside.
+* **Looks**: the steed is pixel art drawn in code, so there are no image files to ship. It has gallop and idle animations, with side, front and back views. While riding, the Keeper sits astride with his boots in the stirrups and his hands on the reins. The slot has a gold frame while you're riding.
 
 ## Settings
 
@@ -23,8 +19,8 @@ A BepInEx 5 plugin that gives the Keeper a mount: a horse skeleton raised in the
 
 | Setting | Default | What it does |
 |---|---|---|
-| `Keys.MountBank` | H | Key that opens the bank (Shift + it dismounts) |
-| `Speed.Trot` / `Speed.Gallop` | 1 / 3 | Speed multipliers |
+| `Keys.Mount` | H | Key that gets you on or off |
+| `Speed.Riding` | 2 | Speed multiplier while riding |
 | `Riding.IndoorZones` | home, cellar, morgue, church, ... | Zone ids where riding isn't allowed. Any id containing `inside` or `dungeon` also counts |
 | `Look.SteedSize` | 1.3 | How big the steed is drawn |
 | `Look.RiderSeat` | 0.05 | Lower = the Keeper sits higher on the steed |
