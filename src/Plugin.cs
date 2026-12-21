@@ -79,7 +79,10 @@ namespace GKBoneSteed
             {
                 if (Gear == 0) Mount(); else Dismount();
             }
-            var m = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
+            // working, interacting or attacking puts the Keeper on foot; he stays there until the mount key again
+            if (Gear != 0 && BaseGUI.all_guis_closed &&
+                (LazyInput.GetKey(GameKey.Work) || LazyInput.GetKeyDown(GameKey.Interaction) || LazyInput.GetKeyDown(GameKey.Attack)))
+                Dismount();            var m = new Vector2(Input.mousePosition.x, Screen.height - Input.mousePosition.y);
             BlockGameInput = BaseGUI.all_guis_closed && _slot.SlotRect.Contains(m);
         }
 
@@ -125,6 +128,15 @@ namespace GKBoneSteed
         }
     }
 
+    /// <summary>Any tool use (mouse or key) also gets the Keeper off before the swing starts.</summary>
+    [HarmonyPatch(typeof(ToolComponent), nameof(ToolComponent.UseTool))]
+    static class ToolDismount
+    {
+        static void Prefix(ToolComponent __instance)
+        {
+            if (Plugin.Gear != 0 && __instance.wgo != null && __instance.wgo.is_player) Plugin.Dismount();
+        }
+    }
     /// <summary>Talking, gathering, using a workbench or anything else the Keeper interacts with gets him off the steed.</summary>
     [HarmonyPatch(typeof(WorldGameObject), nameof(WorldGameObject.Interact))]
     static class InteractDismount
