@@ -25,9 +25,9 @@ namespace GKBoneSteed
             }
             if (_toolbar.width < 10) { SlotRect = Rect.zero; return; }
 
-            float k = Screen.height / 1080f;
-            float size = Mathf.Round(_toolbar.height * 0.7f);
-            SlotRect = new Rect(_toolbar.x - 14 * k - size, _toolbar.y + (_toolbar.height - size) / 2f, size, size);
+            float k = Mathf.Max(1, Mathf.Min(Screen.height / 1080, Screen.width / 1280)); // like the game's HUD: same pixel size up to 1440p
+            Hud.Slots(_toolbar, k, out float size, out float gap);
+            SlotRect = new Rect(_toolbar.x - gap - size, _toolbar.y + (_toolbar.height - size) / 2f, size, size);
             DrawSlot(SlotRect, k);
         }
 
@@ -104,6 +104,7 @@ namespace GKBoneSteed
             var st = S(Mathf.RoundToInt(12 * k), Parch2, FontStyle.Bold, TextAnchor.MiddleCenter);
             var size = st.CalcSize(new GUIContent(tip));
             var r = new Rect(at.x, at.y, size.x + 16 * k, 24 * k);
+            r.x = Mathf.Max(4, Mathf.Min(r.x, Screen.width - r.width - 4));
             Fill(r, SlotEdge);
             Fill(Inset(r, 1), Dark);
             GUI.Label(r, tip, st);
